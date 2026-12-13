@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零阶没有顶点，一阶只需禁止自环。至少二阶时每个无序顶点对恰有一个弧方向。",
+      "clause": "tournament-model",
+      "conclusion": "任意 n 元有限顶点集都可与 Fin n 建立双射，重标号保持诱导子集、入度和计数。",
+      "definitions": "布尔 arc u v 表示有向弧 u→v。两个布尔值不同意味着一真一假。",
+      "dependencies": "无自环和二择一均由布尔弧字段及两个结构条件直接给出，任意有限顶点集由双射转入。",
+      "hypotheses": "loopless 要求所有对角值为假，oppositeArcs 要求不同顶点的两种朝向互补。",
+      "nonvacuity": "按 Fin n 的严格大小关系定向即可构造每一个阶数的锦标赛。",
+      "quantifiers": "对每个自然数阶 n，目标在其阈值之后遍历 Fin n 上所有满足结构字段的锦标赛。",
+      "scope_and_credit": "采用 Sikora 与 Kuc 在论文导言中使用的有限锦标赛及有向弧约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空顶点集恰有一个空子集。固定正 m 时，n 小于 m 就没有长度符合的列表。",
+      "clause": "subsets-once",
+      "conclusion": "按是否包含零分解任意子集。两个分支互斥且各分支保持唯一，所以一个子集只贡献一项。",
+      "definitions": "归纳时 Fin.succ 枚举正编号，两个分支分别保留原列表和在其前添加顶点零。",
+      "dependencies": "递归的子集唯一性与后面的长度及奇偶过滤共同保证，同一组顶点不会因代表列表的排列而重复计数。",
+      "hypotheses": "基例只有空列表。后继步的正编号嵌入为单射，添加零时先前列表中无零。",
+      "nonvacuity": "只要 n 至少为 m，任选 m 个顶点即可在递归结果中找到对应的代表列表。",
+      "quantifiers": "递归为每个 n 生成整个顶点子集族，具体阶数由后续长度等于 m 的筛选选出。",
+      "scope_and_credit": "对应原文第 2 页第 1.2 节中的 m-subsets，列表仅用于给每个顶点子集一个代表。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点的入度为零，三环每点入度为一，传递三点集的入度为零、一、二。",
+      "clause": "induced-parity-count",
+      "conclusion": "通过过滤的列表与原文 E_m(T) 中的子集一一对应，最后取列表长度得到所求基数。",
+      "definitions": "对当前列表中满足 arc v u 的 v 计数得到诱导入度。逐个取模二并与首项比较。",
+      "dependencies": "需要子集递归产生唯一代表，也需要布尔弧的参数次序为弧起点 v、弧终点 u。",
+      "hypotheses": "顶点列表来自无重复的子集枚举。大小过滤与入度奇偶一致性必须同时通过。",
+      "nonvacuity": "五点锦标赛可用一个全胜点、一个全负点和中间三环构造，五个入度为零、二、二、二、四，均为偶数。",
+      "quantifiers": "每个恰有 m 个顶点的子集都检查一次，其中每个 u 的入邻居只在当前子集内搜索。",
+      "scope_and_credit": "计数采用 Sikora 与 Kuc 的同奇偶入度定义，五点实例表明该族包含非正则的诱导锦标赛。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数零被正性条件排除。以 m 等于一并令误差趋零可见 C 至少为一。",
+      "clause": "absolute-constant",
+      "conclusion": "原命题有见证时可取正整数上界，Lean 的自然数见证也给出原命题所需的正实数见证。",
+      "definitions": "来源中的正实数常数可向上取成正自然数，再经自然数到实数的嵌入读回不等式。",
+      "dependencies": "常数转换使用实数的阿基米德性质以及主项对 C 单调的事实，阈值可沿用。",
+      "hypotheses": "组合系数和二的幂因子非负，因此将 C 放大到正整数只会增加所需上界。",
+      "nonvacuity": "每个正阶锦标赛的所有单点都计入，因此应用全局常数会给出可检验的实际限制。",
+      "quantifiers": "C 的存在量词位于 m、误差参数、N、n 和锦标赛的量词之外，所有实例共用一个 C。",
+      "scope_and_credit": "对应原文第 14 页猜想 9.1 的 absolute constant，并保留作者要求的跨奇数阶统一性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m 等于一时进入命题且指数为零。m 等于零或为正偶数时不满足奇数条件。",
+      "clause": "fixed-positive-odd-size",
+      "conclusion": "每个正奇数 m 都受同一常数控制，其渐近阈值可以取决于这个固定大小。",
+      "definitions": "自然数除以二余一等价于正奇数。m 描述子集大小，n 描述整个锦标赛大小。",
+      "dependencies": "奇数条件同时解释了计数的大小域、实数公式的倒数幂及自然数指数减一。",
+      "hypotheses": "仅当 m 取模二为一时产生需要满足的界，因此减一得到正奇数所对应的自然指数。",
+      "nonvacuity": "该分支包含所有正奇数且对每个固定的 m 都有任意大的宿主阶数可取。",
+      "quantifiers": "先选共同的 C，再固定 m，随后选择误差参数与阈值，最后才让宿主阶数 n 趋向无穷。",
+      "scope_and_credit": "保留猜想 9.1 对固定奇数大小的要求。同文问题 9.2(c) 探讨所有大小合计后的增长率。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "渐近极限只需考察正 n。取较大的自然数 N 可舍去零阶及任何有限的初始区间。",
+      "clause": "uniform-little-o",
+      "conclusion": "误差界使最大超额除以 n 的 m 次方趋零。反过来，公共余项趋零直接给出所需阈值。",
+      "definitions": "固定 m 后，对每个 n 取所有锦标赛中计数超出主项的非负最大值，作为公共余项。",
+      "dependencies": "正有理数可从下方控制任意正实数误差。阈值的作用域使同一误差界覆盖每个宿主。",
+      "hypotheses": "误差容许量必须严格为正。每个有限 n 只有有限多个标号锦标赛，且至少有一个。",
+      "nonvacuity": "每个 n 都有按大小关系定向的锦标赛，任意无穷增长的阶数序列也可逐阶任取锦标赛。",
+      "quantifiers": "N 出现在全部宿主阶数和锦标赛之前，允许依赖固定的 m 与误差容许量。",
+      "scope_and_credit": "对应第 14 页猜想 9.1 在每个固定奇数大小下对全部锦标赛的共同小 o 误差。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 小于 m 时组合数为零，n 等于 m 时为一，m 等于一时组合数等于 n。",
+      "clause": "binomial-main-term",
+      "conclusion": "清分母式除以 q 与 scale 的积后，主项是 C 乘组合数再除以 scale，恰为原文系数。",
+      "definitions": "自定义组合数的两个基例分别处理空宿主及空子集，后继式是帕斯卡递推。",
+      "dependencies": "帕斯卡递推与归纳确定组合数，正分母约去后恢复原式中的归一化因子。",
+      "hypotheses": "m 是正奇数，所以 scale 的自然数指数等于 m 减一，scale 等于主项中二的幂的倒数。",
+      "nonvacuity": "当 n 至少为正的 m 时组合数大于零，主项随共有的正 C 增加。",
+      "quantifiers": "组合系数按每个 n 和 m 计算，基准值对该阶的所有锦标赛相同。",
+      "scope_and_credit": "保留 Sikora 与 Kuc 以全部 m 元子集为基准的归一化，数值仍表示子集个数的上界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 p 等于一且 q 足够大可覆盖任意小的正误差。分母零已由条件排除。",
+      "clause": "positive-rationals-and-clearing-denominators",
+      "conclusion": "正实数版本可直接取误差为 p 除以 q。反向对任意正实数误差选一个更小的正有理数，同一阈值就适用。",
+      "definitions": "将误差系数取为 p 除以 q，再乘以公共正因子 q 乘 scale。误差项变成 p 乘 scale 乘 n 的 m 次方。",
+      "dependencies": "使用有理数在实数中的稠密性、自然数嵌入实数时保序以及非负的 n 的 m 次方。",
+      "hypotheses": "p 和 q 都正，scale 是二的自然数次幂，故乘除公因子保持不等式方向。",
+      "nonvacuity": "p 与 q 都取一即得到合法实例，令 q 任意增长又可检验任意紧的误差要求。",
+      "quantifiers": "每个正自然数对 p、q 都在选 N 之前给定，表示每个正有理容许量 p 除以 q。",
+      "scope_and_credit": "自然数式是原文第 14 页不等式的等价算术表达，保留原作者所问的渐近精度。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f9a025c611e5d61899b086d95238f98748a9e1d233132452f514f84dddabfaa7",
+  "repository": "lean4human/L4H-20261213-132806-D257-UniformBoundForEqualIndegreeParitySubsets",
+  "reviewer_operation": "site-review-ehpbActTCHLdTuEb1E_zO6aqh-IVSVNAICDbHdaURg0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "以 arXiv:2612.14000v1 第 14 页猜想 9.1 和第 2 页第 1.2 节为准。冻结 README 的题面、定义和来源与同期管理员英文记录逐字吻合，管理员中文题面逐项保留共同正绝对常数、固定正奇数大小、全体锦标赛的一致阈值、主项和误差。自然数 Lean 目标逐项实现这些条件，同期记录中的 Lean 文本与摘要绑定的文件字节相同。对每个固定大小取全体宿主的最大非负超额可恢复公共小 o 余项。正有理数阈值测试与实数阈值测试等价，正因子清分母保持不等式。文献的作者、题名、年份、首版和两个 PDF 页码均吻合。图论和组合数学主题、猜想形式、研究论文来源及 open-question 登记与原文一致。原文问题 9.2 的对象与推论关系已对照，CDF7 和 CE5C 缺少编号对照原件。",
+  "source_digest": "24a407d647714c41175e8eec301df2089c3d5afc7186a079c1762ecd4673b336",
+  "target_id": "proposition"
+}
