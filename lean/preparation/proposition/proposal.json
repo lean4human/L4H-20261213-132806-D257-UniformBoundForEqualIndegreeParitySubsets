@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A tournament $T$ on a finite vertex set $V$ has no loops and has exactly one directed arc between each pair of distinct vertices.",
+      "id": "tournament-model",
+      "lean_fragment": "structure SikoraKucTournament (n : Nat) where\n  arc : Fin n → Fin n → Bool\n  loopless : ∀ u, arc u u = false\n  oppositeArcs : ∀ u v, u ≠ v → arc u v ≠ arc v u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m\\ge 1$, let $E_m(T)$ be the family of $m$-element subsets $X$ of $V$",
+      "id": "subsets-once",
+      "lean_fragment": "def sikoraKucVertexSubsets : (n : Nat) → List (List (Fin n))\n  | 0 => [[]]\n  | n + 1 =>\n    let withoutFirst := (sikoraKucVertexSubsets n).map (fun xs => xs.map Fin.succ)\n    let first : Fin (n + 1) := ⟨0, Nat.zero_lt_succ n⟩\n    withoutFirst ++ withoutFirst.map (fun xs => first :: xs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $X\\subseteq V$ and $u\\in X$, let $d_X(u)=|\\{v\\in X\\mid v\\to u\\}|$ be the in-degree of $u$ within $X$. For $m\\ge 1$, let $E_m(T)$ be the family of $m$-element subsets $X$ of $V$ for which the values $d_X(u)$, with $u\\in X$, all have the same parity.",
+      "id": "induced-parity-count",
+      "lean_fragment": "def sikoraKucInDegree {n : Nat} (T : SikoraKucTournament n)\n    (vertices : List (Fin n)) (u : Fin n) : Nat :=\n  (vertices.filter (fun v => T.arc v u)).length\n\ndef sikoraKucHasEqualInDegreeParity {n : Nat} (T : SikoraKucTournament n)\n    (vertices : List (Fin n)) : Bool :=\n  match vertices.map (fun u => sikoraKucInDegree T vertices u % 2) with\n  | [] => true\n  | parity :: rest => rest.all (fun d => d == parity)\n\ndef sikoraKucEqualInDegreeParityCount {n : Nat} (T : SikoraKucTournament n)\n    (m : Nat) : Nat :=\n  ((sikoraKucVertexSubsets n).filter\n    (fun vertices => (vertices.length == m) && sikoraKucHasEqualInDegreeParity T vertices)).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist an absolute constant $C>0$",
+      "id": "absolute-constant",
+      "lean_fragment": "∃ C : Nat, 0 < C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every fixed positive odd integer $m$",
+      "id": "fixed-positive-odd-size",
+      "lean_fragment": "∀ m : Nat, m % 2 = 1 →\n      ∀ p q : Nat, 0 < p → 0 < q →\n        ∃ N : Nat, ∀ n : Nat, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the chosen $C$, the threshold $N$ may depend on $m$ and $\\varepsilon$ and must work for all tournaments of every order $n\\ge N$.",
+      "id": "uniform-little-o",
+      "lean_fragment": "∀ p q : Nat, 0 < p → 0 < q →\n        ∃ N : Nat, ∀ n : Nat, N ≤ n →\n          ∀ T : SikoraKucTournament n,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n|E_m(T)|\\le C\\,2^{1-m}\\binom{n}{m}+\\varepsilon n^m.\n$$",
+      "id": "binomial-main-term",
+      "lean_fragment": "def sikoraKucBinomial : Nat → Nat → Nat\n  | 0, m => if m = 0 then 1 else 0\n  | n + 1, 0 => 1\n  | n + 1, m + 1 => sikoraKucBinomial n m + sikoraKucBinomial n (m + 1)\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : Nat, 0 < C ∧\n    ∀ m : Nat, m % 2 = 1 →\n      ∀ p q : Nat, 0 < p → 0 < q →\n        ∃ N : Nat, ∀ n : Nat, N ≤ n →\n          ∀ T : SikoraKucTournament n,\n            let scale : Nat := 2 ^ (m - 1)\n            q * scale * sikoraKucEqualInDegreeParityCount T m ≤\n              q * C * sikoraKucBinomial n m + p * scale * n ^ m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and every real $\\varepsilon>0$, there is an integer $N$ such that for every integer $n\\ge N$ and every tournament $T$ on $n$ vertices, the following inequality holds?\n\n$$\n|E_m(T)|\\le C\\,2^{1-m}\\binom{n}{m}+\\varepsilon n^m.\n$$",
+      "id": "positive-rationals-and-clearing-denominators",
+      "lean_fragment": "∀ p q : Nat, 0 < p → 0 < q →\n        ∃ N : Nat, ∀ n : Nat, N ≤ n →\n          ∀ T : SikoraKucTournament n,\n            let scale : Nat := 2 ^ (m - 1)\n            q * scale * sikoraKucEqualInDegreeParityCount T m ≤\n              q * C * sikoraKucBinomial n m + p * scale * n ^ m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3a4ce3ae10e76c333cda037617fa9b54b7ada8e8",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts each eligible vertex subset once and gives a single constant for all positive odd subset sizes, with an error threshold shared by all host tournaments at each fixed subset size.",
+      "credit": "Witold Sikora and Piotr Kuc posed the conjecture in the first arXiv version of A Parity Identity for Tournaments and the Inducibility of Carousels.",
+      "motivation": "The number of vertex subsets of a prescribed size whose induced in-degrees agree in parity is relevant to bounding how frequently regular tournaments, including carousels, can occur.",
+      "statement": "Does there exist an absolute constant $C>0$ such that for every fixed positive odd integer $m$ and every real $\\varepsilon>0$, there is an integer $N$ such that for every integer $n\\ge N$ and every tournament $T$ on $n$ vertices, the following inequality holds?\n\n$$\n|E_m(T)|\\le C\\,2^{1-m}\\binom{n}{m}+\\varepsilon n^m.\n$$\n\nFor the chosen $C$, the threshold $N$ may depend on $m$ and $\\varepsilon$ and must work for all tournaments of every order $n\\ge N$.",
+      "title": "A uniform bound for equal in-degree parity subsets in tournaments"
+    },
+    "zh": {
+      "contribution": "形式陈述对每个符合条件的顶点子集恰计一次，由一个常数控制所有正奇数大小，并在固定子集大小后给出对所有宿主锦标赛统一适用的误差阈值。",
+      "credit": "Witold Sikora 与 Piotr Kuc 在论文《A Parity Identity for Tournaments and the Inducibility of Carousels》的首个 arXiv 版本中提出这个猜想。",
+      "motivation": "控制固定大小的顶点子集中诱导入度奇偶性一致的子集数，有助于约束旋转锦标赛等正则锦标赛可以出现的密度。",
+      "statement": "是否存在一个绝对常数 $C>0$，使得对于每个固定的正奇数 $m$ 和任意实数 $\\varepsilon>0$，都存在整数阈值 $N$，使下式对每个整数 $n\\ge N$ 及每个有 $n$ 个顶点的锦标赛 $T$ 成立？\n\n$$\n|E_m(T)|\\le C\\,2^{1-m}\\binom{n}{m}+\\varepsilon n^m.\n$$\n\n选定 $C$ 后，阈值 $N$ 可依赖 $m$ 和 $\\varepsilon$，且对每个 $n\\ge N$ 的所有锦标赛统一适用。",
+      "title": "锦标赛中入度奇偶性一致的子集数的统一上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-132806-D257-UniformBoundForEqualIndegreeParitySubsets",
+  "review_scope": {
+    "boundary_cases": "零阶、空子集及大小超过宿主的情形由递归基例与筛选定义。命题只在正奇数大小触发。单点均计入，三环计入且传递三点集被筛除。",
+    "correspondence": {
+      "conclusion": "计数至多为绝对常数乘组合数与二的逆幂后的主项，再加一个对全部宿主一致的渐近误差。固定子集大小后，将误差除以宿主阶数的相应幂次所得的比值趋于零。",
+      "correspondence": "正实常数可向上取为自然数见证。正有理数误差可逼近任意正实数误差。乘以分母与二的非负整数次幂的积，或在实数中除以同一正因子，就得到另一种表达。",
+      "definitions": "有限顶点集用 Fin n 编号，布尔关系表示有向弧。唯一子集列表按大小筛选，再比较子集内部入度除以二的余数。组合数按帕斯卡递推定义。",
+      "hypotheses": "先取同一个正绝对常数，再固定正奇数大小和任意正误差。自然数编码以正的分子和分母表示误差，按阈值之后的全部宿主阶数和全部锦标赛量化。",
+      "reviewer": "site-review-ehpbActTCHLdTuEb1E_zO6aqh-IVSVNAICDbHdaURg0",
+      "scope": "本目标对应猜想 9.1。第 14 页问题 9.2(a) 问奇旋转锦标赛的精确可诱导密度与衰减阶，(b) 问二着色下交替传递子集的最大极限密度，(c) 问全尺寸计数的黄金比例底数是否最优。第 14 至 15 页说明 9.1 蕴含 (a) 的衰减阶并区分 (b)、(c) 的对象。所供冻结原件无 CDF7 与 CE5C 的编号映射，两个编号各自的原题对应保持待核。",
+      "source_statement": "原文 arXiv:2612.14000v1 第 14 页猜想 9.1 给出同奇偶入度子集的渐近上界。第 2 页第 1.2 节定义所计集合，诱导入度见第 1 页导言。"
+    },
+    "dependencies": "独立内容核读依据原文摘录、冻结坐标、README、管理员双语记录和 Lean 字节。SHA-256 与冻结摘要吻合，README 题面及管理员中英题面的公式各通过 27 项 KaTeX 解析。Lean 正式编译由题仓 CI 验收。",
+    "domains": "宿主阶数、子集大小、常数、误差分子分母及阈值在 Lean 中为自然数，布尔弧在 Fin n 上定义。原文的任意有限标号可用双射搬运。",
+    "nonvacuity": "有任意大阶的锦标赛，正奇数大小域也无限。固定大小为一时计数恒等于宿主阶数，绝对常数必须至少为一。",
+    "preparer": "site-publication-3a4ce3ae10e76c333cda037617fa9b54b7ada8e8",
+    "reviewer": "site-review-ehpbActTCHLdTuEb1E_zO6aqh-IVSVNAICDbHdaURg0",
+    "source_sha256": "24a407d647714c41175e8eec301df2089c3d5afc7186a079c1762ecd4673b336",
+    "target_digest": "2884054e3ab3a00228eb5dc90af8cb1ae60fd6fc0edbb20e94911a2db57aa807"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Witold Sikora",
+      "Piotr Kuc"
+    ],
+    "locator": "Conjecture 9.1 on PDF page 14. Section 1.2 on PDF page 2 defines the counted sets.",
+    "path": "README.md",
+    "prior_credit": "Witold Sikora and Piotr Kuc posed this conjecture in the first arXiv version of A Parity Identity for Tournaments and the Inducibility of Carousels.",
+    "revision": "3a4ce3ae10e76c333cda037617fa9b54b7ada8e8",
+    "sha256": "24a407d647714c41175e8eec301df2089c3d5afc7186a079c1762ecd4673b336"
+  },
+  "source_digest": "24a407d647714c41175e8eec301df2089c3d5afc7186a079c1762ecd4673b336",
+  "sources": {
+    "README.md": {
+      "sha256": "24a407d647714c41175e8eec301df2089c3d5afc7186a079c1762ecd4673b336"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Fin.Basic\n\nstructure SikoraKucTournament (n : Nat) where\n  arc : Fin n → Fin n → Bool\n  loopless : ∀ u, arc u u = false\n  oppositeArcs : ∀ u v, u ≠ v → arc u v ≠ arc v u\n\ndef sikoraKucVertexSubsets : (n : Nat) → List (List (Fin n))\n  | 0 => [[]]\n  | n + 1 =>\n    let withoutFirst := (sikoraKucVertexSubsets n).map (fun xs => xs.map Fin.succ)\n    let first : Fin (n + 1) := ⟨0, Nat.zero_lt_succ n⟩\n    withoutFirst ++ withoutFirst.map (fun xs => first :: xs)\n\ndef sikoraKucInDegree {n : Nat} (T : SikoraKucTournament n)\n    (vertices : List (Fin n)) (u : Fin n) : Nat :=\n  (vertices.filter (fun v => T.arc v u)).length\n\ndef sikoraKucHasEqualInDegreeParity {n : Nat} (T : SikoraKucTournament n)\n    (vertices : List (Fin n)) : Bool :=\n  match vertices.map (fun u => sikoraKucInDegree T vertices u % 2) with\n  | [] => true\n  | parity :: rest => rest.all (fun d => d == parity)\n\ndef sikoraKucEqualInDegreeParityCount {n : Nat} (T : SikoraKucTournament n)\n    (m : Nat) : Nat :=\n  ((sikoraKucVertexSubsets n).filter\n    (fun vertices => (vertices.length == m) && sikoraKucHasEqualInDegreeParity T vertices)).length\n\ndef sikoraKucBinomial : Nat → Nat → Nat\n  | 0, m => if m = 0 then 1 else 0\n  | n + 1, 0 => 1\n  | n + 1, m + 1 => sikoraKucBinomial n m + sikoraKucBinomial n (m + 1)\n\ndef wishpool_target_prop : Prop :=\n  ∃ C : Nat, 0 < C ∧\n    ∀ m : Nat, m % 2 = 1 →\n      ∀ p q : Nat, 0 < p → 0 < q →\n        ∃ N : Nat, ∀ n : Nat, N ≤ n →\n          ∀ T : SikoraKucTournament n,\n            let scale : Nat := 2 ^ (m - 1)\n            q * scale * sikoraKucEqualInDegreeParityCount T m ≤\n              q * C * sikoraKucBinomial n m + p * scale * n ^ m\n",
+    "state": "preparing",
+    "target_digest": "2884054e3ab3a00228eb5dc90af8cb1ae60fd6fc0edbb20e94911a2db57aa807"
+  },
+  "target_id": "proposition"
+}
