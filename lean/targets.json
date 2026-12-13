@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-132806-D257-UniformBoundForEqualIndegreeParitySubsets",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2884054e3ab3a00228eb5dc90af8cb1ae60fd6fc0edbb20e94911a2db57aa807",
+      "source": {
+        "revision": "3a4ce3ae10e76c333cda037617fa9b54b7ada8e8",
+        "path": "README.md",
+        "sha256": "24a407d647714c41175e8eec301df2089c3d5afc7186a079c1762ecd4673b336",
+        "authors": [
+          "Witold Sikora",
+          "Piotr Kuc"
+        ],
+        "locator": "Conjecture 9.1 on PDF page 14. Section 1.2 on PDF page 2 defines the counted sets.",
+        "prior_credit": "Witold Sikora and Piotr Kuc posed this conjecture in the first arXiv version of A Parity Identity for Tournaments and the Inducibility of Carousels."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist an absolute constant $C>0$ such that for every fixed positive odd integer $m$ and every real $\\varepsilon>0$, there is an integer $N$ such that for every integer $n\\ge N$ and every tournament $T$ on $n$ vertices, the following inequality holds?\n\n$$\n|E_m(T)|\\le C\\,2^{1-m}\\binom{n}{m}+\\varepsilon n^m.\n$$\n\nFor the chosen $C$, the threshold $N$ may depend on $m$ and $\\varepsilon$ and must work for all tournaments of every order $n\\ge N$.",
+          "title": "A uniform bound for equal in-degree parity subsets in tournaments",
+          "value": "Formalizing the conjecture fixes which induced subtournaments are counted and makes the uniformity of the asymptotic error over all tournaments explicit."
+        },
+        "zh": {
+          "statement": "是否存在一个绝对常数 $C>0$，使得对于每个固定的正奇数 $m$ 和任意实数 $\\varepsilon>0$，都存在整数阈值 $N$，使下式对每个整数 $n\\ge N$ 及每个有 $n$ 个顶点的锦标赛 $T$ 成立？\n\n$$\n|E_m(T)|\\le C\\,2^{1-m}\\binom{n}{m}+\\varepsilon n^m.\n$$\n\n选定 $C$ 后，阈值 $N$ 可依赖 $m$ 和 $\\varepsilon$，且对每个 $n\\ge N$ 的所有锦标赛统一适用。",
+          "title": "锦标赛中入度奇偶性一致的子集数的统一上界",
+          "value": "形式化明确了哪些顶点子集计入，并将渐近误差对同阶全体锦标赛的一致性写入量词。"
+        }
+      }
+    }
+  }
 }
