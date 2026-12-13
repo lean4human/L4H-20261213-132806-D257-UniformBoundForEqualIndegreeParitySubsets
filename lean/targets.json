@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "2884054e3ab3a00228eb5dc90af8cb1ae60fd6fc0edbb20e94911a2db57aa807",
-      "source": {
-        "revision": "3a4ce3ae10e76c333cda037617fa9b54b7ada8e8",
-        "path": "README.md",
-        "sha256": "24a407d647714c41175e8eec301df2089c3d5afc7186a079c1762ecd4673b336",
-        "authors": [
-          "Witold Sikora",
-          "Piotr Kuc"
-        ],
-        "locator": "Conjecture 9.1 on PDF page 14. Section 1.2 on PDF page 2 defines the counted sets.",
-        "prior_credit": "Witold Sikora and Piotr Kuc posed this conjecture in the first arXiv version of A Parity Identity for Tournaments and the Inducibility of Carousels."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist an absolute constant $C>0$ such that for every fixed positive odd integer $m$ and every real $\\varepsilon>0$, there is an integer $N$ such that for every integer $n\\ge N$ and every tournament $T$ on $n$ vertices, the following inequality holds?\n\n$$\n|E_m(T)|\\le C\\,2^{1-m}\\binom{n}{m}+\\varepsilon n^m.\n$$\n\nFor the chosen $C$, the threshold $N$ may depend on $m$ and $\\varepsilon$ and must work for all tournaments of every order $n\\ge N$.",
@@ -36,7 +23,44 @@
           "title": "锦标赛中入度奇偶性一致的子集数的统一上界",
           "value": "形式化明确了哪些顶点子集计入，并将渐近误差对同阶全体锦标赛的一致性写入量词。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "零阶、空子集及大小超过宿主的情形由递归基例与筛选定义。命题只在正奇数大小触发。单点均计入，三环计入且传递三点集被筛除。",
+        "correspondence": {
+          "conclusion": "计数至多为绝对常数乘组合数与二的逆幂后的主项，再加一个对全部宿主一致的渐近误差。固定子集大小后，将误差除以宿主阶数的相应幂次所得的比值趋于零。",
+          "correspondence": "正实常数可向上取为自然数见证。正有理数误差可逼近任意正实数误差。乘以分母与二的非负整数次幂的积，或在实数中除以同一正因子，就得到另一种表达。",
+          "definitions": "有限顶点集用 Fin n 编号，布尔关系表示有向弧。唯一子集列表按大小筛选，再比较子集内部入度除以二的余数。组合数按帕斯卡递推定义。",
+          "hypotheses": "先取同一个正绝对常数，再固定正奇数大小和任意正误差。自然数编码以正的分子和分母表示误差，按阈值之后的全部宿主阶数和全部锦标赛量化。",
+          "reviewer": "site-review-ehpbActTCHLdTuEb1E_zO6aqh-IVSVNAICDbHdaURg0",
+          "scope": "本目标对应猜想 9.1。第 14 页问题 9.2(a) 问奇旋转锦标赛的精确可诱导密度与衰减阶，(b) 问二着色下交替传递子集的最大极限密度，(c) 问全尺寸计数的黄金比例底数是否最优。第 14 至 15 页说明 9.1 蕴含 (a) 的衰减阶并区分 (b)、(c) 的对象。所供冻结原件无 CDF7 与 CE5C 的编号映射，两个编号各自的原题对应保持待核。",
+          "source_statement": "原文 arXiv:2612.14000v1 第 14 页猜想 9.1 给出同奇偶入度子集的渐近上界。第 2 页第 1.2 节定义所计集合，诱导入度见第 1 页导言。"
+        },
+        "dependencies": "独立内容核读依据原文摘录、冻结坐标、README、管理员双语记录和 Lean 字节。SHA-256 与冻结摘要吻合，README 题面及管理员中英题面的公式各通过 27 项 KaTeX 解析。Lean 正式编译由题仓 CI 验收。",
+        "domains": "宿主阶数、子集大小、常数、误差分子分母及阈值在 Lean 中为自然数，布尔弧在 Fin n 上定义。原文的任意有限标号可用双射搬运。",
+        "evidence": {
+          "audit_sha256": "a2f4265972e9261f6ec7d0df635cc5786fa4dfc1ce3ba0014d90f5e1fd078a6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f9a025c611e5d61899b086d95238f98748a9e1d233132452f514f84dddabfaa7"
+        },
+        "nonvacuity": "有任意大阶的锦标赛，正奇数大小域也无限。固定大小为一时计数恒等于宿主阶数，绝对常数必须至少为一。",
+        "preparer": "site-publication-3a4ce3ae10e76c333cda037617fa9b54b7ada8e8",
+        "reviewer": "site-review-ehpbActTCHLdTuEb1E_zO6aqh-IVSVNAICDbHdaURg0",
+        "source_sha256": "24a407d647714c41175e8eec301df2089c3d5afc7186a079c1762ecd4673b336",
+        "target_digest": "2884054e3ab3a00228eb5dc90af8cb1ae60fd6fc0edbb20e94911a2db57aa807"
+      },
+      "source": {
+        "authors": [
+          "Witold Sikora",
+          "Piotr Kuc"
+        ],
+        "locator": "Conjecture 9.1 on PDF page 14. Section 1.2 on PDF page 2 defines the counted sets.",
+        "path": "README.md",
+        "prior_credit": "Witold Sikora and Piotr Kuc posed this conjecture in the first arXiv version of A Parity Identity for Tournaments and the Inducibility of Carousels.",
+        "revision": "3a4ce3ae10e76c333cda037617fa9b54b7ada8e8",
+        "sha256": "24a407d647714c41175e8eec301df2089c3d5afc7186a079c1762ecd4673b336"
+      },
+      "state": "ready",
+      "target_digest": "2884054e3ab3a00228eb5dc90af8cb1ae60fd6fc0edbb20e94911a2db57aa807"
     }
   }
 }
